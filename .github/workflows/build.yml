@@ -1,5 +1,7 @@
-name: Build Ciel mod
-on: [push, workflow_dispatch]
+name: Build Sentient
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -8,14 +10,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.10.2
-      - run: unzip -q CielMod.zip -d project
-      - run: gradle build --no-daemon
-        working-directory: project
+          gradle-version: '9.1.0'
+      - name: Unzip project
+        run: unzip -o -q sentient-mod.zip -d work
+      - name: Build jar
+        working-directory: work
+        run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: ciel-mod-jar
-          path: project/build/libs/*.jar
+          name: sentient-jar
+          path: work/build/libs/*.jar
